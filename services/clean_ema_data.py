@@ -26,4 +26,6 @@ def clean_ema_data(ema_id: int, text: str) -> str:
             text = __regex_replace(text, "07-08 Mar\\.2026", "07 Mar 2026")
         case 416:
             text = __regex_replace(text, "May 23-24 2026", "23 May 2026")
+        case 432:
+            text = __regex_replace(text, "31-01 Oct-Nov 2026", "31 Oct 2026")
     return text
