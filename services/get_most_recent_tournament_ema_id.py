@@ -14,6 +14,7 @@ def get_most_recent_tournament_ema_id() -> int:
         res = requests.get(url)
     soup = bs4.BeautifulSoup(res.text, 'html.parser')
     riichi_tournaments_table = soup.select('div.TCTT_lignes')[1]
-    most_recent_tournament_row = riichi_tournaments_table.select('div')[-1]
-    most_recent_tournament_ema_id_str = most_recent_tournament_row.select('p')[0].get_text(strip=True)
-    return int(most_recent_tournament_ema_id_str)
+    all_tournament_rows = riichi_tournaments_table.select('div')
+    all_tournament_ema_id_strs = [row.select('p')[0].get_text(strip=True) for row in all_tournament_rows]
+    all_tournament_ema_ids = [int(ema_id_str) for ema_id_str in all_tournament_ema_id_strs]
+    return max(all_tournament_ema_ids)
